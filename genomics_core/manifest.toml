@@ -1,0 +1,23 @@
+study_prefix = "genomics_core"
+description = "A showcase of patients with genomic data, identified through sample records."
+
+[[stages.default]]
+type = "build:serial"
+label = "Genomics tables"
+files = ["queries/01_samples.sql", "queries/02_patients.sql", "queries/03_calls.sql", "queries/04_annotation_records.sql", "queries/05_gene_summary.sql", "queries/06_annotation_call_records.sql",]
+
+[[stages.default]]
+type = "build:serial"
+label = "Gene and annotation counts"
+files = [
+    "workflows/counts.workflow",
+]
+
+[[stages.default]]
+type = "export:counts"
+tables = [
+    { name = "genomics_core__calls", description = "Zygosity counts by gene" },
+    { name = "genomics_core__gene_summary", description = "Sample and variant counts by gene" },
+    { name = "genomics_core__annotation_summary", description = "Variant counts for impact, significance, and allele frequency" },
+    { name = "genomics_core__annotation_call_summary", description = "Sample counts for impact, significance, and allele frequency" },
+]

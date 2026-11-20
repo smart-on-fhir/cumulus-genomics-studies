@@ -1,0 +1,52 @@
+[project]
+name = "cumulus-genomics-studies"
+version = "1.0.0"
+requires-python = ">= 3.11"
+dependencies = [
+
+    "cumulus-library >= 6.3.12",
+    "pandas",
+    "sqlfluff >= 3",
+]
+description = "SQL generation for cumulus genomics studies"
+readme = "README.md"
+license = { text="Apache License 2.0" }
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Home = "https://smarthealthit.org/cumulus-a-universal-sidecar-for-a-smart-learning-healthcare-system/"
+Documentation = "https://docs.smarthealthit.org/cumulus/"
+Source = "https://github.com/smart-on-fhir/cumulus-genomics-studies"
+
+
+[build-system]
+requires = ["setuptools >= 61"]
+build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+dev = [
+    "ruff < 0.15",
+    "pre-commit",
+    "duckdb",
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.uv]
+package = false
+
+[tool.setuptools]
+packages = ["cumulus_genomics_studies"]
+package-dir = { cumulus_genomics_studies = "." }
+
+[tool.setuptools.package-data]
+cumulus_genomics_studies = [
+    "genomics_core/*.py", "genomics_core/*.toml", "genomics_core/queries/*", "genomics_core/workflows/*",
+    "genomics_disease/*.py", "genomics_disease/*.toml", "genomics_disease/queries/*", "genomics_disease/workflows/*",
+    "genomics_facts/*.py", "genomics_facts/*.toml", "genomics_facts/workflows/*",
+]
