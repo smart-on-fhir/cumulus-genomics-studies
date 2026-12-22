@@ -1,0 +1,28 @@
+study_prefix = "genomics_disease"
+description = "Disease-associated genomic summaries."
+
+[[stages.default]]
+type = "build:serial"
+label = "Disease data"
+files = ["queries/01_meta_version.sql", "queries/02_meta_date.sql", "queries/03_gene_disease.sql", "queries/04_disease_summary.sql", "queries/05_gene_summary.sql",]
+
+[[stages.default]]
+type = "build:parallel"
+label = "Distinct variant and sample counts by annotation and disease"
+files = ["workflows/annotation_disease_counts.workflow"]
+
+[[stages.default]]
+type = "export:counts"
+tables = [
+    { name = "genomics_disease__annotation_disease_summary", description = "Variant counts by annotation and disease" },
+    { name = "genomics_disease__annotation_call_disease_summary", description = "Sample counts by annotation and disease" },
+    { name = "genomics_disease__disease_summary", description = "Variant and sample counts by disease" },
+    { name = "genomics_disease__gene_summary", description = "Variant and sample counts by gene" },
+]
+
+[[stages.default]]
+type = "export:meta"
+tables = [
+    { name = "genomics_disease__meta_version", description = "Data package version" },
+    { name = "genomics_disease__meta_date", description = "Data date range" },
+]
